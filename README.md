@@ -191,3 +191,7 @@ GPT AI Assistant 維持以下核心：
 本專案衍生自 [`memochou1993/gpt-ai-assistant`](https://github.com/memochou1993/gpt-ai-assistant)，保留原始 MIT 授權與 attribution，現由 SanHsien 獨立維護。詳細來源與第三方聲明見 [`NOTICE.md`](NOTICE.md)。
 
 程式碼採 [MIT License](LICENSE)。本專案不代表 LINE、OpenAI、Google、Supabase、Vercel 或其他服務官方背書。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
