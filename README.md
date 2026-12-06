@@ -9,6 +9,8 @@
 
 [繁體中文](README.md) · [English](README.en.md) · [完整文件站](https://sanhsien.github.io/gpt-ai-assistant-docs/) · [Latest Release](https://github.com/SanHsien/gpt-ai-assistant/releases/latest)
 
+![GPT AI Assistant 操作示範](docs/screenshots/demo.gif)
+
 **GPT AI Assistant** 是一個可自架的 **LINE 個人 AI 助理**。你用自己的 LINE、OpenAI 與 Supabase 設定部署後，就能直接在 LINE 裡聊天、傳語音或圖片、搜尋資料、管理行程與任務、接收提醒與查天氣。
 
 它不是另一個聊天介面殼，而是一個以 **LINE 為前端、durable queue 為可靠性核心** 的個人助理服務：付費 AI 工作與 LINE 送達分開 checkpoint，行程、任務與提醒有持久化狀態，Google Calendar／Tasks 可選擇整合。

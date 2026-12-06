@@ -9,6 +9,8 @@
 
 [繁體中文](README.md) · [English](README.en.md) · [Documentation](https://sanhsien.github.io/gpt-ai-assistant-docs/en/) · [Latest Release](https://github.com/SanHsien/gpt-ai-assistant/releases/latest)
 
+![GPT AI Assistant demo](docs/screenshots/demo.gif)
+
 **GPT AI Assistant** is a self-hosted **personal AI assistant for LINE**. Deploy it with your own LINE, OpenAI, and Supabase configuration, then chat, send voice or images, search the web, manage events and tasks, receive reminders, and check weather without leaving LINE.
 
 It is more than a chat wrapper. LINE is the user interface, while a **durable queue and persistent assistant state** provide the reliability layer behind the bot. Paid AI work and LINE delivery use separate checkpoints, events and tasks survive serverless restarts, and Google Calendar / Tasks can be connected when needed.
