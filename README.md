@@ -5,6 +5,7 @@
 [![CodeQL](https://github.com/SanHsien/gpt-ai-assistant/actions/workflows/codeql.yml/badge.svg)](https://github.com/SanHsien/gpt-ai-assistant/actions/workflows/codeql.yml)
 [![Node.js 24](https://img.shields.io/badge/Node.js-24-339933.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/SanHsien)
 
 [繁體中文](README.md) · [English](README.en.md) · [完整文件站](https://sanhsien.github.io/gpt-ai-assistant-docs/) · [Latest Release](https://github.com/SanHsien/gpt-ai-assistant/releases/latest)
 
