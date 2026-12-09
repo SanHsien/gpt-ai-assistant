@@ -612,3 +612,7 @@ exit 0，報告多出兩節，分別停在 `#374` 與 `#375`、之後皆無新�
 **觸發條件**：上游合併了對應實作，或本專案自己決定要做跨對話記憶時，再以本專案的資料邊界重新設計。
 
 水位：issue `#375` → `#376`。
+
+## 2026-12-09：Dependabot 告警（overrides 升版）
+
+`package.json` 的 `overrides`：`minimatch` 11.0.4 → 11.0.12、`glob` 14.0.3 → 14.0.6（開發依賴的 glob／minimatch 告警，高＋中）、新增 `cross-spawn` 7.1.2（高，經 eslint 與 `@vercel/blob → … → execa`；`@isaacs/nonrecursive-glob-match` 連帶 1.1.0）。驗證：`npm ci`、`npm test`（87 套件、659 項）與 `test:module-load` 通過。開著的 Dependabot PR #42、#43 動到同一份 lock，由它們自行重基底。
