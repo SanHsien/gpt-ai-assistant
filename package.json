@@ -44,13 +44,13 @@
     "rrule": "2.8.1"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.13",
-    "@babel/preset-env": "^7.29.14",
+    "@babel/core": "^7.29.17",
+    "@babel/preset-env": "^7.29.17",
     "@eslint/js": "10.0.1",
     "@jest/globals": "30.5.2",
     "babel-jest": "30.5.2",
-    "eslint": "10.15.0",
-    "globals": "17.14.0",
+    "eslint": "10.16.0",
+    "globals": "17.15.0",
     "jest": "30.5.2",
     "nodemon": "^3.1.14"
   },
