@@ -42,3 +42,8 @@ updates:
     labels:
       - "dependencies"
       - "github-actions"
+    groups:
+      # init and analyze must run the same version: a split bump fails its own check.
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
