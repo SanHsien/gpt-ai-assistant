@@ -1,3 +1,4 @@
+# fleet-waiver: platform -- 正式環境部署在 Vercel（Linux），測試要跟它同一個平台
 version: 2
 updates:
   # npm 執行期與開發依賴；increase 會同步推進 package.json 的宣告版本。
