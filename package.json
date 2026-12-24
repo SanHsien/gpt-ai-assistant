@@ -54,6 +54,11 @@
     "jest": "30.5.2",
     "nodemon": "^3.1.14"
   },
+  "jest": {
+    "transformIgnorePatterns": [
+      "/node_modules/(?!(domutils|domhandler|domelementtype|dom-serializer|entities)/)"
+    ]
+  },
   "overrides": {
     "babel-plugin-istanbul": {
       "test-exclude": "8.0.0"
@@ -63,6 +68,7 @@
     },
     "minimatch": "11.0.12",
     "glob": "14.0.6",
-    "cross-spawn": "7.1.2"
+    "cross-spawn": "7.1.2",
+    "domutils": "4.1.2"
   }
 }

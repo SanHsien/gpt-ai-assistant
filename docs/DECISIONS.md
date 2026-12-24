@@ -2,6 +2,16 @@
 
 本專案的重要決策紀錄（新到舊）。每筆記：日期、決定、理由。與 [`DEVELOPMENT.md`](DEVELOPMENT.md) 的「怎麼做」互補，這裡記「為什麼」。
 
+## 2026-12-25 — domutils 以 overrides 升到 4.1.2
+
+**決定**：`package.json` 的 `overrides` 加入 `domutils` 4.1.2，修補 GHSA-67qx-9g9r-35qr、GHSA-42h4-gpjh-8xhf 等 6 項告警。它由 `html-to-text` 經 `htmlparser2` 帶入，上層還沒有放寬範圍的版本。
+
+**連帶改動**：4.1.x 只提供 ES module，所以 `jest.transformIgnorePatterns` 讓 `domutils` 與它的 4 個相依套件也經過 babel 轉換。只影響測試，正式環境直接載入。
+
+**驗證**：完整測試 659 項通過、`test:module-load` 通過，並實際轉換一段含標題、連結與表格的 HTML。
+
+**重審條件**：`htmlparser2` 或 `html-to-text` 的新版自己採用修正版時，移除覆寫。
+
 ## 2026-11-08 — 下一版定為 6.2.0；Dependabot #109 改為 dismiss（取代 2026-11-07 的「保持開啟」）
 
 **版本決定**：下一版是 `6.2.0`（不是 `6.1.1`）。`[Unreleased]` 內含新增的環境變數 `WORKER_TIME_BUDGET_MS`（背景 drain 時間預算）、外部 API 預設逾時、SSRF 防護補強與 LINE 長訊息切分，屬向後相容的功能與可靠性改善，依 [`PRODUCT.md`](PRODUCT.md)「版本政策」留在 `6.x` 且不是 major。LINE 部署指令預設關閉（2026-11-02 決定）是行為收斂，但沒有要求部署者處理的設定變更，不構成 major。
