@@ -61,7 +61,7 @@ LINE 語音訊息或支援的音訊附件會先轉錄，再走與文字相同的
 
 這個專案的工程重點不只在 AI 回答，而在 serverless 環境下避免重複計費、重複訊息與狀態遺失：
 
-- webhook 先做 durable preflight 與冪等寫入；必要設定、DB 或 migration 異常時 fail closed，讓 LINE redelivery。
+- Webhook 先檢查持久化服務並做冪等寫入。必要設定、DB 或 migration 異常時會回傳失敗。若要讓 LINE 在失敗後重送，需在該頻道另行開啟 [Webhook redelivery](https://developers.line.biz/en/docs/messaging-api/receiving-messages/#webhook-redelivery)。預設關閉，開啟後仍不保證送達，請監控錯誤並依 `webhookEventId` 去重。
 - 「AI 已完成」與「LINE 已送達」是不同 checkpoint；送達重試不重新執行已完成的付費 AI 工作。
 - queue payload 以加密方式保存；使用者／群組狀態使用 deployment-scoped HMAC key，不保存原始 LINE user id 或名稱。
 - 一般對話內容不作為長期個資資料庫保存；需要持久化的是結構化狀態、工作與必要運維資訊。
