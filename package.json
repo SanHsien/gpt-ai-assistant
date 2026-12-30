@@ -66,7 +66,7 @@
     "@vercel/cli-config": {
       "zod": "4.6.7"
     },
-    "minimatch": "11.0.12",
+    "minimatch": "11.0.25",
     "glob": "14.0.6",
     "cross-spawn": "7.1.2",
     "domutils": "4.1.2"
