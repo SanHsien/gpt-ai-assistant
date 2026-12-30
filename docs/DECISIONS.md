@@ -626,3 +626,9 @@ exit 0，報告多出兩節，分別停在 `#374` 與 `#375`、之後皆無新�
 ## 2026-12-09：Dependabot 告警（overrides 升版）
 
 `package.json` 的 `overrides`：`minimatch` 11.0.4 → 11.0.12、`glob` 14.0.3 → 14.0.6（開發依賴的 glob／minimatch 告警，高＋中）、新增 `cross-spawn` 7.1.2（高，經 eslint 與 `@vercel/blob → … → execa`；`@isaacs/nonrecursive-glob-match` 連帶 1.1.0）。驗證：`npm ci`、`npm test`（87 套件、659 項）與 `test:module-load` 通過。開著的 Dependabot PR #42、#43 動到同一份 lock，由它們自行重基底。
+
+## 2026-12-30：減少不必要的 Actions 執行
+
+維護者有其他 repo 因為推送時執行太多流程而被 GitHub 停用 Actions。本 repo 改為：只改維護紀錄的推送不跑 CI，只改文件的推送不跑 CodeQL。PR、排程與手動執行不變，所以必過檢查不受影響。維護紀錄的連結由推送前的本機檢查把關。
+
+**重審條件**：文件類修改弄壞檢查卻沒被發現時。
