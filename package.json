@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@vercel/blob": "^3.0.0",
-    "@vercel/functions": "^4.0.5",
+    "@vercel/functions": "^4.0.10",
     "axios": "^1.22.0",
     "dotenv": "^18.0.10",
     "express": "5.3.0",
@@ -52,7 +52,7 @@
     "eslint": "10.17.0",
     "globals": "17.15.1",
     "jest": "30.5.2",
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.15"
   },
   "jest": {
     "transformIgnorePatterns": [
@@ -66,8 +66,8 @@
     "@vercel/cli-config": {
       "zod": "4.6.7"
     },
-    "minimatch": "11.0.25",
-    "glob": "14.0.6",
+    "minimatch": "11.0.31",
+    "glob": "15.0.20",
     "cross-spawn": "7.1.2",
     "domutils": "4.1.2"
   }
