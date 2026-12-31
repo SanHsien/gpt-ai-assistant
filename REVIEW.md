@@ -1,6 +1,12 @@
 # 專案覆核
 
-最後覆核：2026-08-08，版本 `6.1.0`。
+最後覆核：2026-12-31，依賴維護重驗（基線 `8db41b0`）。
+
+## 2026-12-31 依賴覆核
+
+[Issue #5](https://github.com/SanHsien/gpt-ai-assistant/issues/5) 的依賴更新已納入 `07f6f7bb85`。`@vercel/functions` 由 4.0.8 升到 4.0.10，`nodemon` 由 3.1.14 升到 3.1.15。另更新 `glob`、`minimatch` 與 `js-yaml`，詳見[決策記錄](docs/DECISIONS.md)。
+
+Windows 本機以 Node 26.12.1、npm 11.20.0 全新安裝 577 個套件（`npm ci --ignore-scripts`）。ESLint、模組載入、87 組共 659 項 Jest 測試全數通過。`npm audit` 由 18 項降至 0 項，新鮮度報告只剩兩筆已核准的 Babel 8 延後項目。此次未連接正式 LINE、Google 或付費模型進行測試。
 
 ## 結論
 

@@ -2,6 +2,12 @@
 
 本專案的重要決策紀錄（新到舊）。每筆記：日期、決定、理由。與 [`DEVELOPMENT.md`](DEVELOPMENT.md) 的「怎麼做」互補，這裡記「為什麼」。
 
+## 2026-12-31 Issue #5 與測試工具相依性
+
+直接依賴採用宣告範圍內的修補版。`@vercel/functions` 4.0.10 與 `@vercel/oidc` 6.0.10、`@vercel/cli-config` 0.6.6 共用解析結果，維持 Node 24 下限。`nodemon` 3.1.15 已要求 `minimatch` 11。
+
+`js-yaml` 在既有 3.x 範圍內更新到 3.15.3，無須降級 Jest 或改用 Babel 8。`glob` 14.0.9 仍觸發兩個 npm 稽核項目，因此將原有測試工具覆寫值更新到 15.0.20，並配套使用 `minimatch` 11.0.31。已查核 Node 版本、套件載入、測試檔探索與完整 Jest 測試。保留 Babel 7 的既有延後決策。
+
 ## 2026-12-25 — domutils 以 overrides 升到 4.1.2
 
 **決定**：`package.json` 的 `overrides` 加入 `domutils` 4.1.2，修補 GHSA-67qx-9g9r-35qr、GHSA-42h4-gpjh-8xhf 等 6 項告警。它由 `html-to-text` 經 `htmlparser2` 帶入，上層還沒有放寬範圍的版本。

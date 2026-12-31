@@ -8,6 +8,8 @@
 `v6.1.0` 之後累積的修正已發佈為 `v6.2.0`（`CHANGELOG.md` `[6.2.0] - 2026-11-08`；決定見 [`DECISIONS.md`](DECISIONS.md) 2026-11-08）；2026-11-08 查 Production `/` 回 `status: OK`、`currentVersion: 6.2.0`，`/health/live` 回 200；Preview 已能連 staging 通過 runtime preflight（[`DECISIONS.md`](DECISIONS.md) 2026-10-28）。
 2026-11-02 本機實作已將 LINE 部署指令預設關閉（即使設有 hook 也不開啟），授權決定與理由見 [`DECISIONS.md`](DECISIONS.md) 同日紀錄；該程式碼已隨推 `main` 部署到 Production。
 
+2026-12-31，`07f6f7bb85` 已處理 [#5](https://github.com/SanHsien/gpt-ai-assistant/issues/5) 的直接依賴更新與安全告警。Windows 測試及稽核結果見[覆核紀錄](../REVIEW.md)。
+
 ## 近期：可以直接動手
 | 項目 | 為什麼 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
@@ -17,7 +19,7 @@
 | --- | --- | --- | --- | --- |
 | Babel 7 → 8 | `@jest/transform` 新版改依賴 `@babel/core ^8`（或專案移除 Babel transform） | `npm ls @babel/core` 只剩 8.x；`npx eslint .`、`npm test`、`npm run test:module-load` 綠；刪掉 `.github/dependency-deferrals.json` 的兩筆暫緩 | Codex | `.github/dependency-deferrals.json`；查法 `npm view @jest/transform dependencies` |
 | `deepmerge` 原型污染（Dependabot #109，low；經 `jest-config` 進入，僅 dev） | `deepmerge` 發出 > 4.3.1 的修補版，或 Jest 不再依賴它（2026-11-04 `npm view deepmerge version` 仍為 4.3.1，`npm audit` 唯一的 fix 是降到 Jest 25，不可行） | 升級後 `npm audit` 回 0；Dependabot #109（2026-11-08 已依 `DECISIONS.md` dismiss）若仍開啟或重新出現則為 fixed；`npx eslint .`、`npm test`、`npm run test:module-load` 綠 | Codex | `npm ls deepmerge`；`npm view deepmerge version` |
-| 移除 `minimatch` 11、`glob` 14 的全域 override | nodemon、ESLint、Jest／test-exclude 正式宣告支援 minimatch 11、glob 14 | 移除 `package.json` 的兩筆 override 後 `npm ls minimatch glob` 無 invalid、`npm audit` 不回升；`npx eslint .`、`npm test`、`npm run test:module-load` 綠 | Codex | 2026-11-04 為修 GHSA-g3hv-75wg-m249 與 glob 告警所加；`npm view test-exclude dependencies` |
+| 移除 `minimatch` 11、`glob` 15 的全域 override | nodemon、ESLint、Jest／test-exclude 正式宣告支援 minimatch 11、glob 15 | 移除 `package.json` 的兩筆 override 後 `npm ls minimatch glob` 無 invalid、`npm audit` 不回升；`npx eslint .`、`npm test`、`npm run test:module-load` 綠 | Codex | 2026-11-04 為修 GHSA-g3hv-75wg-m249 與 glob 告警所加；`npm view test-exclude dependencies` |
 | 移除 `@vercel/cli-config` 底下的 zod override；處理 `sprintf-js` | `@vercel/cli-config` 發新版且打包的 zod ≥ 4.6.6；`sprintf-js` 出修補版或 dev 鏈不再用 `js-yaml@3` | override 移除後 `npm audit` 不回升；Dependabot 該筆 state=fixed（`gh api repos/SanHsien/gpt-ai-assistant/dependabot/alerts?state=open`） | Codex | [`DECISIONS.md`](DECISIONS.md) 2026-10-24 |
 | 審上游新變更 | 「上游更新檢查」workflow 開出或 reopen 提醒 issue（failure＝有未審 commit／PR／issue，不是工具壞） | 逐筆寫進 `DECISIONS.md`（引用或不引用＋理由），推進 `tools/upstream-baseline.json` 的 `reviewedThrough`／`reviewedPrThrough`／`reviewedIssueThrough`；提醒 issue 自動關閉 | Claude Sonnet | `tools/upstream-baseline.json`（審到 `d84c806`、PR #374、issue #376）；`.github/workflows/upstream-check.yml` |
 | 擴大 Google 同步範圍：全天 inbound、週期 series／exception inbound、非 primary 匯入、Tasks `due` 回收 | 個人使用反覆遇到「Google 端改了全天或週期行程，LINE 提醒沒跟上」 | 先在 `DECISIONS.md` 寫 provider contract（exclusive end date、DST、RRULE 例外模型）；每一型有 mock 測試＋真實 Google 單筆閉環 | Claude Opus | [`PRODUCT.md`](PRODUCT.md)「支援範圍」；`REVIEW.md` 結論段（明確不支援） |
